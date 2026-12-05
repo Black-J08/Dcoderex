@@ -3,13 +3,29 @@
 import asyncio
 import json
 
-from ag_ui.core import RunAgentInput
+from ag_ui.core import RunAgentInput, TransportCapabilities
 from ag_ui.encoder import EventEncoder
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from dcoderex_backend.application.agent_service import agent_service
 
 router = APIRouter()
+
+
+@router.get("/capabilities")
+async def get_capabilities():
+    """Return AG-UI transport capabilities.
+
+    Advertises WebSocket as the primary streaming transport. SSE is not
+    supported; clients should connect via WebSocket at /ws.
+    """
+    return TransportCapabilities(
+        websocket=True,
+        streaming=False,
+        http_binary=False,
+        push_notifications=False,
+        resumable=False,
+    )
 
 
 @router.websocket("/ws")

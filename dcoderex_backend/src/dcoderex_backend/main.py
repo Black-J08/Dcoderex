@@ -2,7 +2,6 @@
 
 from contextlib import asynccontextmanager
 
-from ag_ui_langgraph import add_langgraph_fastapi_endpoint  # type: ignore[import-untyped]
 from fastapi import FastAPI
 
 from dcoderex_backend.api.router import api_router
@@ -28,10 +27,6 @@ def create_app() -> FastAPI:
         version="0.1.0",
         lifespan=lifespan,
     )
-
-    # Mount AG-UI SSE endpoint via official adapter
-    agent = agent_service.get_agent()
-    add_langgraph_fastapi_endpoint(app, agent, path="/agent")
 
     # Include REST + WebSocket routers
     app.include_router(api_router)
