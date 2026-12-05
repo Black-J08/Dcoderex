@@ -5,11 +5,18 @@ description = ""
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "ag-ui-langgraph>=0.1.0",
     "deepagents>=0.7.44",
+    "fastapi>=0.165.1",
     "langchain-openrouter>=0.3.0",
+    "pydantic-settings>=2.16.4",
     "python-dotenv>=1.2.4",
     "tavily-python>=0.8.5",
+    "uvicorn>=0.55.0",
 ]
+
+[project.scripts]
+dcoderex-backend = "dcoderex_backend.main:main"
 
 [build-system]
 requires = ["uv_build>=0.12.22,<0.13"]
@@ -29,5 +36,5 @@ dev = [
     "pytest-cov>=7.1.0",
     "pytest-asyncio>=1.4.0",
     "mypy>=2.4.0",
-    "ruff>=0.16.10",
+    "ruff>=0.16.10"
 ]

@@ -1,48 +1,52 @@
-import os
+"""FastAPI application factory and entry point."""
 
-from typing import Literal
-from dotenv import load_dotenv
+from contextlib import asynccontextmanager
 
-from tavily import TavilyClient
-from deepagents import create_deep_agent
+from ag_ui_langgraph import add_langgraph_fastapi_endpoint  # type: ignore[import-untyped]
+from fastapi import FastAPI
 
-# Load variables from .env into the environment
-load_dotenv()
+from dcoderex_backend.api.router import api_router
+from dcoderex_backend.api.websocket.router import router as websocket_router
+from dcoderex_backend.application.agent_service import agent_service
+from dcoderex_backend.core.config import settings
+from dcoderex_backend.core.logging import setup_logging
 
-tavily_client = TavilyClient(api_key=os.environ["TAVILY_API_KEY"])
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Application lifespan: initialize logging and agent on startup."""
+    setup_logging(settings.log_level)
+    # Pre-compile the agent graph
+    agent_service.get_graph()
+    yield
 
 
-def internet_search(
-    query: str,
-    max_results: int = 5,
-    topic: Literal["general", "news", "finance"] = "general",
-    include_raw_content: bool = False,
-):
-    """Run a web search"""
-    return tavily_client.search(
-        query,
-        max_results=max_results,
-        include_raw_content=include_raw_content,
-        topic=topic,
+def create_app() -> FastAPI:
+    """Create and configure the FastAPI application."""
+    app = FastAPI(
+        title="dcoderex_backend",
+        version="0.1.0",
+        lifespan=lifespan,
     )
 
-# System prompt to steer the agent to be an expert researcher
-research_instructions = """You are an expert researcher. Your job is to conduct thorough research and then write a polished report.
+    # Mount AG-UI SSE endpoint via official adapter
+    agent = agent_service.get_agent()
+    add_langgraph_fastapi_endpoint(app, agent, path="/agent")
 
-You have access to an internet search tool as your primary means of gathering information.
+    # Include REST + WebSocket routers
+    app.include_router(api_router)
+    app.include_router(websocket_router)
 
-## `internet_search`
+    return app
 
-Use this to run an internet search for a given query. You can specify the max number of results to return, the topic, and whether raw content should be included.
-"""
 
-agent = create_deep_agent(
-    model="openrouter:nvidia/nemotron-3.5-lightning:free",
-    tools=[internet_search],
-    system_prompt=research_instructions,
-)
+def main():
+    """Run the application with uvicorn."""
+    import uvicorn
 
-result = agent.invoke({"messages": [{"role": "user", "content": "Hi"}]})
+    app = create_app()
+    uvicorn.run(app, host=settings.host, port=settings.port)
 
-# Print the agent's response
-print(result)
+
+if __name__ == "__main__":
+    main()
