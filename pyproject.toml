@@ -1,0 +1,17 @@
+[workbench]
+name = "Dcoderex"
+
+[tool.uv.workspace]
+members = [
+    "dcoderex_backend",
+    "dcoderex_tui",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+    "pytest-asyncio>=1.4.0",
+    "mypy>=2.4.0",
+    "ruff>=0.16.10",
+]

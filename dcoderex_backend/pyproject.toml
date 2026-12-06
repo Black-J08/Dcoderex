@@ -25,11 +25,6 @@ build-backend = "uv_build"
 [tool.uv]
 default-groups = ["dev"]
 
-[tool.uv.workspace]
-members = [
-    "Dcoderex/dcoderex_backend",
-]
-
 [dependency-groups]
 dev = [
     "pytest>=9.1.1",
