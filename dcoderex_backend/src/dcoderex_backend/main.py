@@ -3,6 +3,7 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from dcoderex_backend.api.router import api_router
 from dcoderex_backend.api.websocket.router import router as websocket_router
@@ -28,6 +29,15 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
+    # CORS middleware - allow GUI origin for local development
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+    
     # Include REST + WebSocket routers
     app.include_router(api_router)
     app.include_router(websocket_router)
