@@ -54,7 +54,7 @@ export class AgUiWebSocketAgent extends AbstractAgent {
   /**
    * Prepare the RunAgentInput with threadId and messages.
    */
-  protected prepareRunAgentInput(
+  protected override prepareRunAgentInput(
     parameters?: RunAgentParameters & { threadId?: string },
   ): RunAgentInput {
     // Don't call super - it generates UUID threadId
@@ -73,7 +73,7 @@ export class AgUiWebSocketAgent extends AbstractAgent {
   /**
    * Abort the current run by sending CANCELLATION frame.
    */
-  public abortRun(): void {
+  public override abortRun(): void {
     super.abortRun();
     if (this.currentRunId) {
       this.connectionManager.send({ type: "CANCELLATION" });

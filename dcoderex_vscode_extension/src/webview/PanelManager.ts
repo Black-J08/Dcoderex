@@ -108,11 +108,12 @@ export class PanelManager {
       });
     }
 
+    // Set up connection status forwarding BEFORE connecting,
+    // so the "connected" status from onopen is forwarded to the webview
+    this.setupConnectionStatusForwarding();
+
     // Connect to backend
     await this.connectToBackend();
-
-    // Set up connection status forwarding
-    this.setupConnectionStatusForwarding();
 
     // Set up AG-UI event forwarding
     this.setupEventForwarding();
