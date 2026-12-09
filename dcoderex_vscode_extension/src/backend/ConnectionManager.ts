@@ -14,7 +14,7 @@ export class ConnectionManager {
   private baseReconnectDelay = 1000; // 1 second
   private isIntentionalDisconnect = false;
   private messageQueue: object[] = [];
-  private onMessageCallback: ((event: BaseEvent) => void) | null = null;
+  private onMessageCallbacks: Set<(event: BaseEvent) => void> = new Set();
   private onStatusChangeCallback: ((status: ConnectionStatus) => void) | null =
     null;
 
@@ -106,9 +106,10 @@ export class ConnectionManager {
    * Handle incoming WebSocket message.
    */
   private handleMessage(data: unknown): void {
-    // Forward AG-UI events to the callback
-    if (this.onMessageCallback && this.isBaseEvent(data)) {
-      this.onMessageCallback(data as BaseEvent);
+    // Forward AG-UI events to all registered callbacks
+    if (this.isBaseEvent(data)) {
+      const event = data as BaseEvent;
+      this.onMessageCallbacks.forEach((callback) => callback(event));
     }
   }
 
@@ -185,7 +186,14 @@ export class ConnectionManager {
    * Register callback for incoming messages.
    */
   public onMessage(callback: (event: BaseEvent) => void): void {
-    this.onMessageCallback = callback;
+    this.onMessageCallbacks.add(callback);
+  }
+
+  /**
+   * Unregister a previously registered message callback.
+   */
+  public offMessage(callback: (event: BaseEvent) => void): void {
+    this.onMessageCallbacks.delete(callback);
   }
 
   /**

@@ -34,16 +34,18 @@ export class AgUiWebSocketAgent extends AbstractAgent {
     this.currentRunSubject = new Subject<BaseEvent>();
 
     // Set up message handler for this run
-    this.connectionManager.onMessage((event: BaseEvent) => {
+    const onMessage = (event: BaseEvent) => {
       if (this.currentRunSubject) {
         this.currentRunSubject.next(event);
         // Complete on RUN_FINISHED or RUN_ERROR
         if (event.type === "RUN_FINISHED" || event.type === "RUN_ERROR") {
           this.currentRunSubject.complete();
           this.currentRunSubject = null;
+          this.connectionManager.offMessage(onMessage);
         }
       }
-    });
+    };
+    this.connectionManager.onMessage(onMessage);
 
     // Send the RunAgentInput as the first message
     this.connectionManager.send(input);
