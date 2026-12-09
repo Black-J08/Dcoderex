@@ -6,8 +6,10 @@
       "type": "extensionHost",
       "request": "launch",
       "runtimeExecutable": "${execPath}",
-      "args": ["--extensionDevelopmentPath=${workspaceFolder}"],
-      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/dcoderex_vscode_extension"
+      ],
+      "outFiles": ["${workspaceFolder}/dcoderex_vscode_extension/dist/**/*.js"],
       "preLaunchTask": "npm: compile",
       "smartStep": true,
       "trace": true
@@ -18,10 +20,12 @@
       "request": "launch",
       "runtimeExecutable": "${execPath}",
       "args": [
-        "--extensionDevelopmentPath=${workspaceFolder}",
-        "--extensionTestsPath=${workspaceFolder}/dist/test/suite/index"
+        "--extensionDevelopmentPath=${workspaceFolder}/dcoderex_vscode_extension",
+        "--extensionTestsPath=${workspaceFolder}/dcoderex_vscode_extension/dist/test/suite/index"
       ],
-      "outFiles": ["${workspaceFolder}/dist/test/**/*.js"],
+      "outFiles": [
+        "${workspaceFolder}/dcoderex_vscode_extension/dist/test/**/*.js"
+      ],
       "preLaunchTask": "npm: compile",
       "smartStep": true
     }

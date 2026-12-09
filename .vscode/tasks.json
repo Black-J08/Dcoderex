@@ -10,7 +10,10 @@
         "isDefault": true
       },
       "problemMatcher": ["$tsc"],
-      "detail": "Compile TypeScript and bundle with esbuild"
+      "detail": "Compile TypeScript and bundle with esbuild",
+      "options": {
+        "cwd": "${workspaceFolder}/dcoderex_vscode_extension"
+      }
     },
     {
       "label": "npm: watch:esbuild",
@@ -23,7 +26,10 @@
         "reveal": "never",
         "group": "watch"
       },
-      "detail": "Watch and rebuild with esbuild"
+      "detail": "Watch and rebuild with esbuild",
+      "options": {
+        "cwd": "${workspaceFolder}/dcoderex_vscode_extension"
+      }
     },
     {
       "label": "npm: watch:tsc",
@@ -33,10 +39,12 @@
       "problemMatcher": "$tsc-watch",
       "isBackground": true,
       "presentation": {
-        "reveal": "never",
-        "group": "watch"
+        "reveal": "never"
       },
-      "detail": "Watch TypeScript compilation"
+      "detail": "Watch TypeScript compilation",
+      "options": {
+        "cwd": "${workspaceFolder}/dcoderex_vscode_extension"
+      }
     },
     {
       "label": "npm: watch",
@@ -47,7 +55,10 @@
       "presentation": {
         "reveal": "never"
       },
-      "detail": "Watch both TypeScript and esbuild"
+      "detail": "Watch both TypeScript and esbuild",
+      "options": {
+        "cwd": "${workspaceFolder}/dcoderex_vscode_extension"
+      }
     },
     {
       "label": "npm: compile-tests",
@@ -55,7 +66,10 @@
       "script": "compile-tests",
       "group": "test",
       "problemMatcher": "$tsc",
-      "detail": "Compile tests for integration testing"
+      "detail": "Compile tests for integration testing",
+      "options": {
+        "cwd": "${workspaceFolder}/dcoderex_vscode_extension"
+      }
     }
   ]
 }
