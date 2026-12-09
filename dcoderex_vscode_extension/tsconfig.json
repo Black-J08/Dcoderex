@@ -1,8 +1,9 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
+    "target": "esnext",
     "module": "nodenext",
-    "lib": ["ES2022","DOM"],
+    "moduleResolution": "nodenext",
+    "lib": ["ESNext", "DOM"],
     "outDir": "./dist",
     "rootDir": "./src",
     "strict": true,
@@ -14,7 +15,9 @@
     "declarationMap": true,
     "sourceMap": true,
     "noEmit": false,
-    "moduleResolution": "nodenext"
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "exactOptionalPropertyTypes": true
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist", "**/*.test.ts"]

@@ -14,7 +14,7 @@ async function main() {
         sourcemap: !production,
         sourcesContent: false,
         minify: production,
-        target: 'node18',
+        target: 'esnext',
         logLevel: 'warning',
     });
 
